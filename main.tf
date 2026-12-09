@@ -10,5 +10,14 @@ resource "aws_dynamodb_global_table" "dynamodb_global_tables" {
       region_name = replica.value.region_name
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

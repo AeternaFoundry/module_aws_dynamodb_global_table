@@ -7,6 +7,10 @@ Required:
         - region_name (required)
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -14,6 +18,11 @@ EOT
     region = optional(string)
     replica = list(object({
       region_name = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
